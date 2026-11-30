@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>捏捏 nienie · 脆皮解压捏捏</title>
+<meta name="description" content="捏捏 nienie: squishy stress toys with a crispy wax shell. Press one and feel it crackle.">
+<meta name="theme-color" content="#fbe9d3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='36' rx='26' ry='22' fill='%23ffc9d6'/%3E%3Ccircle cx='23' cy='34' r='3' fill='%234a3b33'/%3E%3Ccircle cx='41' cy='34' r='3' fill='%234a3b33'/%3E%3Cpath d='M28 42q4 3 8 0' stroke='%234a3b33' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }
+</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+</head>
+<body>
+<a class="skip" href="#shop" data-go="shop">跳到商品 · Skip to shop</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-go="top" aria-label="捏捏 nienie, back to top">
+    <span class="brand-blob" aria-hidden="true"></span><b>捏捏</b><span>nienie</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#top" data-go="top"><b>新品</b><span>New</span></a>
+    <a href="#shop" data-go="shop"><b>全部</b><span>All</span></a>
+    <a href="#mystery" data-go="mystery"><b>盲袋</b><span>Mystery</span></a>
+  </nav>
+  <div class="nav-right">
+    <button class="icon-btn" id="sound" type="button" aria-pressed="true" aria-label="声音 Sound">
+      <svg class="on-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <svg class="off-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </button>
+    <button class="bag-chip" id="bag-chip" type="button" aria-label="购物袋 Bag">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l-1.2 11a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4z" fill="currentColor" opacity=".18"/><path d="M5 8.5h14l-1.2 11a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4zM9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span class="bag-lbl">购物袋</span>
+      <span class="badge" id="bag-count" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- hero -->
+  <section class="hero" id="top" aria-label="新品 New in">
+    <div class="wash-layer" aria-hidden="true"></div>
+    <div class="hero-in" id="hero">
+      <div class="hero-copy" id="hero-copy">
+        <p class="hero-meta"><span class="count" id="hero-count"></span><span class="fam" id="hero-fam"></span></p>
+        <h1 class="hero-name" id="hero-name"></h1>
+        <p class="hero-en" id="hero-en"></p>
+        <p class="hero-desc" id="hero-desc"></p>
+        <p class="plain-note" id="hero-plain" hidden>实拍照片 · Real photo</p>
+      </div>
+      <div class="hero-play">
+        <div class="stage" id="hero-stage" aria-label="按住捏一捏 Press and hold the item" role="img"></div>
+        <button class="arrow prev" id="hero-prev" type="button" aria-label="上一个 Previous">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="arrow next" id="hero-next" type="button" aria-label="下一个 Next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="hint" id="hero-hint"><span class="hint-dot" aria-hidden="true"></span>按住捏一捏 · Press and hold</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn ghost" id="hero-details" type="button"><b>看详情</b><span>Details</span></button>
+        <button class="btn solid" id="hero-add" type="button"><b>加入购物袋</b><span>Add to bag</span></button>
+        <button class="btn ghost" id="hero-fresh" type="button"><b>换个新的</b><span>Fresh one</span></button>
+      </div>
+    </div>
+    <div class="strip-wrap">
+      <div class="strip" id="hero-strip" aria-label="选一个 Pick one"></div>
+    </div>
+  </section>
+
+  <!-- shop -->
+  <section class="shop" id="shop" aria-labelledby="shop-h">
+    <div class="sec-head">
+      <h2 id="shop-h"><b>全部捏捏</b><span>All squishies</span></h2>
+      <p>每一只都有一层薄薄的脆皮。点开看看，按住捏一捏。<br><span class="en">Every one has a thin crispy wax shell. Open one up and give it a squeeze.</span></p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="分类 Families"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- mystery bag -->
+  <section class="mystery" id="mystery" aria-labelledby="mb-h">
+    <div class="sec-head center">
+      <h2 id="mb-h"><b>盲袋</b><span>Mystery bag</span></h2>
+      <p>一袋三只，其中一只是稀有款。<br><span class="en">Three inside, and one of them is rare.</span></p>
+    </div>
+    <div class="mb-stage" id="mb-stage">
+      <div class="reveal" id="reveal" aria-live="polite"></div>
+      <div class="foil" id="foil">
+        <div class="foil-flap" aria-hidden="true"><span class="crimp"></span></div>
+        <div class="foil-body" aria-hidden="true">
+          <span class="sheen"></span>
+          <span class="sticker"><b>捏捏</b><i>盲袋 · MYSTERY</i><small>3 inside · 1 rare</small></span>
+          <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+          <span class="crimp bottom"></span>
+        </div>
+        <div class="gap" aria-hidden="true"></div>
+        <button class="tear" id="tear" type="button" aria-label="撕开 Tear here: drag along the line, or press to tear">
+          <span class="notch" aria-hidden="true"></span>
+          <span class="tear-line" aria-hidden="true"></span>
+          <span class="tear-lbl">撕开 Tear here <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+    </div>
+    <p class="mb-hint" id="mb-hint">沿着虚线拖动撕开 · Drag along the dotted line</p>
+    <div class="mb-actions" id="mb-actions">
+      <button class="btn ghost" id="mb-again" type="button"><b>再开一袋</b><span>Open another</span></button>
+      <button class="btn solid" id="mb-all" type="button"><b>全部加入购物袋</b><span>Add all</span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-brand"><span class="brand-blob" aria-hidden="true"></span><b>捏捏 nienie</b></p>
+  <p>脆皮解压捏捏 · Crispy-shell squishies</p>
+  <p class="muted">价格和结账即将开放 · Prices and checkout are coming soon</p>
+</footer>
+
+<!-- phone: section links as a bottom pill -->
+<nav class="pill" aria-label="Sections">
+  <a href="#top" data-go="top"><b>新品</b><span>New</span></a>
+  <a href="#shop" data-go="shop"><b>全部</b><span>All</span></a>
+  <a href="#mystery" data-go="mystery"><b>盲袋</b><span>Mystery</span></a>
+</nav>
+
+<!-- item page -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name" hidden>
+  <button class="icon-btn sheet-x" id="sheet-close" type="button" aria-label="关闭 Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+  <div class="sheet-body" id="sheet-body">
+    <div class="sheet-play">
+      <div class="stage" id="sheet-stage" role="img" aria-label="按住捏一捏 Press and hold the item"></div>
+      <div class="sheet-pics" id="sheet-pics" hidden></div>
+      <p class="hint small"><span class="hint-dot" aria-hidden="true"></span>按住捏一捏 · 拖空白处转一转<br><span>Press and hold · drag the empty space to turn</span></p>
+    </div>
+    <div class="sheet-info">
+      <p class="hero-meta"><span class="count" id="sheet-no"></span><span class="fam" id="sheet-fam"></span></p>
+      <h2 class="sheet-name" id="sheet-name"></h2>
+      <p class="sheet-en" id="sheet-en"></p>
+      <p class="plain-note" id="sheet-plain" hidden>实拍照片 · Real photo</p>
+      <div class="sheet-desc" id="sheet-desc"></div>
+      <p class="price big">价格待定 · Price soon</p>
+      <div class="sheet-btns">
+        <button class="btn solid" id="sheet-add" type="button"><b>加入购物袋</b><span>Add to bag</span></button>
+        <button class="btn ghost" id="sheet-fresh" type="button"><b>换个新的</b><span>Fresh one</span></button>
+      </div>
+      <h3 class="mini-h"><b>手感</b> Feel</h3>
+      <ul class="feel" id="sheet-feel"></ul>
+      <h3 class="mini-h"><b>怎么玩</b> How to play</h3>
+      <ul class="play" id="sheet-play"></ul>
+      <div class="sheet-nav">
+        <button class="btn ghost" id="sheet-prev" type="button"><b>← 上一个</b><span>Previous</span></button>
+        <button class="btn ghost" id="sheet-next" type="button"><b>下一个 →</b><span>Next</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- bag drawer -->
+<div class="scrim" id="drawer-scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-h" hidden>
+  <div class="drawer-head">
+    <h2 id="drawer-h"><b>购物袋</b><span>Your bag</span></h2>
+    <button class="icon-btn" id="drawer-close" type="button" aria-label="关闭 Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <ul class="drawer-list" id="drawer-list"></ul>
+  <div class="drawer-foot">
+    <p id="drawer-total"></p>
+    <p class="muted">结账功能即将开放 · Checkout is coming soon</p>
+    <button class="btn solid wide" type="button" disabled><b>去结账</b><span>Checkout soon</span></button>
+  </div>
+</aside>
+
+<noscript><p class="noscript">这个小店需要打开 JavaScript · This shop needs JavaScript to run.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

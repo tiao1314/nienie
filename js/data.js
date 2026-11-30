@@ -114,13 +114,22 @@ const RAW = [
     ['A bowl of blue iced treat.', 'Like a summer sea, refreshing to squeeze.']],
 ];
 
+// Prices in pounds. Placeholders chosen in the £20–£100 range the owner asked for: edit freely.
+export const PRICE = {
+  '01': 28, '02': 48, '03': 24, '04': 26, '05': 26, '06': 32, '07': 30, '08': 34, '09': 28, '10': 30,
+  '11': 22, '12': 24, '13': 20, '14': 24, '15': 22, '16': 22, '17': 24, '18': 45, '19': 42, '20': 26,
+  '21': 25, '22': 28, '23': 22, '24': 95, '25': 58, '26': 85, '27': 52, '28': 22, '29': 20, '30': 24,
+  '31': 38, '32': 36, '33': 40, '34': 40,
+};
+export const money = n => '£' + (Number.isInteger(n) ? n : n.toFixed(2));
+
 export const PRODUCTS = RAW.map(([id, zh, en, fam, f, dzh, den]) => {
   const im = IMG[id] || { photos: [] };
   const photos = im.photos || [];
   const licensed = +id >= 24 && +id <= 27;
   const studio = !licensed && !!im.front;
   return {
-    id, zh, en, fam,
+    id, zh, en, fam, price: PRICE[id] ?? 20,
     feel: { crisp: f[0], soft: f[1], slow: f[2] },
     desc: { zh: dzh, en: den },
     front: studio ? im.front : photos[0],

@@ -1,5 +1,5 @@
 // The hero: one big squishy on a full-bleed pastel taken from the product, moving between products.
-import { PRODUCTS, FAMILIES } from './data.js';
+import { PRODUCTS, FAMILIES, money } from './data.js';
 import { Squishy, preload } from './squishy.js';
 import { h, $, reduced, pad, quickColor, palette } from './util.js';
 import { addToBag } from './cart.js';
@@ -51,7 +51,7 @@ async function show(i, first) {
   $('#hero-fam').textContent = `${p.fam} · ${famEn[p.fam]}`;
   const name = $('#hero-name'); name.style.setProperty('--len', Math.max(4, [...p.zh].length)); name.replaceChildren(...[...p.zh].map((ch, k) => h('span', { style: { '--i': k } }, ch)));
   name.setAttribute('aria-label', p.zh);
-  $('#hero-en').textContent = p.en;
+  $('#hero-en').textContent = `${p.en} · ${money(p.price)}`;
   $('#hero-desc').textContent = p.desc.zh[0] + ' ' + p.desc.en[0];
   $('#hero-plain').hidden = !p.plain;
   for (const el of [name, $('#hero-en'), $('#hero-desc')]) { el.classList.remove('rise'); void el.offsetWidth; el.classList.add('rise'); }

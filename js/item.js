@@ -1,5 +1,5 @@
 // The item page: a full-screen sheet over the page (#/p/NN), with its own squishy, created on first open.
-import { PRODUCTS, FAMILIES, byId } from './data.js';
+import { PRODUCTS, FAMILIES, byId, money } from './data.js';
 import { Squishy } from './squishy.js';
 import { h, $, quickColor, palette } from './util.js';
 import { addToBag } from './cart.js';
@@ -67,6 +67,7 @@ function fill(p) {
   const name = $('#sheet-name'); name.style.setProperty('--len', Math.max(4, [...p.zh].length)); name.replaceChildren(...[...p.zh].map((ch, k) => h('span', { style: { '--i': k } }, ch)));
   name.setAttribute('aria-label', p.zh);
   $('#sheet-en').textContent = p.en;
+  $('#sheet-price').textContent = money(p.price);
   $('#sheet-desc').replaceChildren(
     h('p', { lang: 'zh' }, p.desc.zh[0], h('br'), p.desc.zh[1]),
     h('p', { lang: 'en', class: 'en' }, p.desc.en[0], ' ', p.desc.en[1]));

@@ -1,5 +1,5 @@
-// The shopping bag: counts only (no prices yet), kept in localStorage, a drawer, and items that fly to the bag chip.
-import { byId } from './data.js';
+// The shopping bag: item counts and a total, kept in localStorage, a drawer, and items that fly to the bag chip.
+import { byId, money } from './data.js';
 import { h, $, reduced } from './util.js';
 import { pop, click } from './audio.js';
 
@@ -35,7 +35,8 @@ function render(bump) {
   if (bump && !reduced()) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); const chip = $('#bag-chip'); chip.classList.remove('wiggle'); void chip.offsetWidth; chip.classList.add('wiggle'); }
   const list = $('#drawer-list'); list.replaceChildren();
   const ids = Object.keys(items);
-  $('#drawer-total').textContent = n ? `共 ${n} 件 · ${n} item${n === 1 ? '' : 's'}` : '';
+  const sum = ids.reduce((a, id) => a + byId(id).price * items[id], 0);
+  $('#drawer-total').textContent = n ? `共 ${n} 件 · ${n} item${n === 1 ? '' : 's'} · 合计 Total ${money(sum)}` : '';
   if (!ids.length) {
     list.append(h('li', { class: 'empty' }, h('span', { class: 'empty-blob', 'aria-hidden': 'true' }), h('b', {}, '袋子还是空的'), h('span', {}, 'Your bag is empty. Go squish something!')));
     return;
@@ -44,7 +45,7 @@ function render(bump) {
     const p = byId(id);
     list.append(h('li', { class: 'line' },
       h('button', { class: 'line-thumb', 'aria-label': `看详情 ${p.zh}`, onclick: () => { closeDrawer(); openItem(id); } }, h('img', { src: p.thumb, alt: '', loading: 'lazy' })),
-      h('div', { class: 'line-txt' }, h('b', {}, p.zh), h('span', {}, p.en), h('small', {}, '价格待定 · Price soon')),
+      h('div', { class: 'line-txt' }, h('b', {}, p.zh), h('span', {}, p.en), h('small', {}, items[id] > 1 ? `${money(p.price)} × ${items[id]} = ${money(p.price * items[id])}` : money(p.price))),
       h('div', { class: 'stepper' },
         h('button', { 'aria-label': '减少 Fewer', onclick: () => set(id, items[id] - 1) }, '−'),
         h('output', { 'aria-live': 'polite' }, items[id]),

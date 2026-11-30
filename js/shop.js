@@ -1,5 +1,5 @@
 // The shop grid: family chips, cards that fade up in a stagger and lean toward the pointer.
-import { PRODUCTS, FAMILIES } from './data.js';
+import { PRODUCTS, FAMILIES, money } from './data.js';
 import { h, $, reduced, quickColor, palette } from './util.js';
 import { addToBag } from './cart.js';
 import { click } from './audio.js';
@@ -32,7 +32,7 @@ function render() {
         h('div', { class: 'card-txt' },
           h('span', { class: 'card-no' }, p.id),
           h('b', {}, p.zh), h('span', { class: 'card-en' }, p.en),
-          h('span', { class: 'price' }, h('b', {}, '价格待定'), h('span', {}, 'Price soon')))),
+          h('span', { class: 'price' }, h('b', {}, money(p.price))))),
       h('button', { class: 'plus', 'aria-label': `加入购物袋 Add ${p.zh} to bag`, onclick: e => { e.stopPropagation(); addToBag(p.id, thumb); const b = e.currentTarget; b.classList.remove('did'); void b.offsetWidth; b.classList.add('did'); },
         html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>' }));
     quickColor(p.thumb).then(c => { const pal = palette(c); card.style.setProperty('--card', pal.soft); card.style.setProperty('--card-deep', pal.deep); });
